@@ -1,0 +1,103 @@
+<h1>Gestión de Viajes</h1>
+
+<div class="form-section">
+  <h2>Agregar Viaje</h2>
+  <form (ngSubmit)="agregarViaje()">
+    <div class="form-group">
+      <label for="destino">Destino</label>
+      <input 
+        id="destino"
+        type="text" 
+        [(ngModel)]="nuevoViaje.destino" 
+        name="destino" 
+        required
+        placeholder="Ejemplo: París">
+    </div>
+    <div class="form-group">
+      <label for="pais">País</label>
+      <input 
+        id="pais"
+        type="text" 
+        [(ngModel)]="nuevoViaje.pais" 
+        name="pais" 
+        required
+        placeholder="Ejemplo: Francia">
+    </div>
+    <div class="form-group">
+      <label for="presupuesto">Presupuesto (USD)</label>
+      <input 
+        id="presupuesto"
+        type="number" 
+        [(ngModel)]="nuevoViaje.presupuesto" 
+        name="presupuesto" 
+        required
+        placeholder="Ejemplo: 3000">
+    </div>
+    <button type="submit">Agregar Viaje</button>
+  </form>
+</div>
+
+<div class="table-section">
+  <h2>Lista de Viajes</h2>
+  <table *ngIf="viajes.length > 0; else noData">
+    <thead>
+      <tr>
+        <th>Destino</th>
+        <th>País</th>
+        <th>Presupuesto</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let viaje of viajes">
+        <td>{{ viaje.destino }}</td>
+        <td>{{ viaje.pais }}</td>
+        <td>USD {{ viaje.presupuesto }}</td>
+        <td class="actions">
+          <button class="btn-edit" (click)="editarViaje(viaje)">Editar</button>
+          <button class="btn-danger" (click)="eliminarViaje(viaje.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noData>
+    <div class="empty-state">
+      <p>No hay viajes registrados. ¡Agrega uno para comenzar!</p>
+    </div>
+  </ng-template>
+</div>
+
+<div *ngIf="viajeEditando" class="edit-section">
+  <h2>Editar Viaje</h2>
+  <form (ngSubmit)="guardarEdicion()">
+    <div class="form-group">
+      <label for="destino-edit">Destino</label>
+      <input 
+        id="destino-edit"
+        type="text" 
+        [(ngModel)]="viajeEditando!.destino" 
+        name="destino" 
+        required>
+    </div>
+    <div class="form-group">
+      <label for="pais-edit">País</label>
+      <input 
+        id="pais-edit"
+        type="text" 
+        [(ngModel)]="viajeEditando!.pais" 
+        name="pais" 
+        required>
+    </div>
+    <div class="form-group">
+      <label for="presupuesto-edit">Presupuesto (USD)</label>
+      <input 
+        id="presupuesto-edit"
+        type="number" 
+        [(ngModel)]="viajeEditando!.presupuesto" 
+        name="presupuesto" 
+        required>
+    </div>
+    <button type="submit">Guardar Cambios</button>
+    <button type="button" class="btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+  </form>
+</div>
